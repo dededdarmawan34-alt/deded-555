@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  margin: 0;
+}
+
+/* Navbar */
+.navbar {
+  background: #03ac0e;
+  color: white;
+  padding: 15px;
+  font-size: 18px;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Box */
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Order */
+.order {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.total {
+  font-weight: bold;
+  color: #03ac0e;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  background: #03ac0e;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #028a0c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">Checkout Pesanan</div>
+
+<div class="container">
+
+  <!-- Data Pembeli -->
+  <div class="box">
+    <h3>Data Pengiriman</h3>
+    <input type="text" placeholder="Nama Lengkap">
+    <input type="text" placeholder="Nomor HP">
+    <input type="text" placeholder="Alamat Lengkap">
+  </div>
+
+  <!-- Ringkasan -->
+  <div class="box">
+    <h3>Ringkasan Pesanan</h3>
+    <div class="order">
+      <span id="produk"></span>
+      <span id="harga"></span>
+    </div>
+    <hr>
+    <div class="order total">
+      <span>Total</span>
+      <span id="total"></span>
+    </div>
+
+    <button onclick="lanjut()">Lanjut ke Pembayaran</button>
+  </div>
+
+</div>
+
+<script>
+let produk = localStorage.getItem("produk");
+let harga = localStorage.getItem("harga");
+
+document.getElementById("produk").innerText = produk;
+document.getElementById("harga").innerText = "Rp " + harga;
+document.getElementById("total").innerText = "Rp " + harga;
+
+function lanjut(){
+  window.location.href = "payment.html";
+}
+</script>
+
+</body>
+</html>
